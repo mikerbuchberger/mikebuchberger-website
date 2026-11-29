@@ -103,7 +103,7 @@
   <div id="form-view">
     <div class="signup">
       <form id="wb" novalidate>
-        <input type="email" id="email" name="fields[email]" placeholder="Deine E-Mail-Adresse" autocomplete="email" required>
+        <label for="email" style="display:block;font-weight:700;color:var(--dark);margin-bottom:10px">An welche E-Mail schick ich dir das Workbook?</label><input type="email" id="email" name="fields[email]" placeholder="deine@email.de" autocomplete="email" required>
         <p style="display:none"><input name="website" tabindex="-1" autocomplete="off"></p>
         <button class="btn" type="submit" id="sendbtn">Workbook holen →</button>
         <p class="err" id="err">Das hat nicht geklappt. Prüf kurz deine Adresse oder versuch es gleich noch mal.</p>
