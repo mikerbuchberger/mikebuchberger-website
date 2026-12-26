@@ -63,6 +63,18 @@
   .portrait { width:100%; max-height:420px; object-fit:cover; object-position:center 25%; border-radius:20px; margin:8px 0 6px; }
   .proof { text-align:center; padding:8px 0 0; } .proof b { display:block; font-size:34px; font-weight:800; color:var(--teal-deep); }
   .faq b { display:block; color:var(--dark); margin-top:16px; }
+  .course { background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; margin-top:18px; }
+  .course img { width:100%; aspect-ratio:1080/669; object-fit:cover; display:block; }
+  .course .in { padding:22px 24px 26px; }
+  .course h3 { font-size:22px; font-weight:800; color:var(--dark); letter-spacing:-.01em; }
+  .course .when { font-weight:800; color:var(--teal-deep); margin:2px 0 12px; }
+  .course .storylink { margin-top:14px; }
+  .ticket { background:var(--dark); color:#CFCDC4; border-radius:20px; padding:26px 24px; margin-top:18px; text-align:center; }
+  .ticket b { display:block; color:#fff; font-size:22px; font-weight:800; margin-bottom:4px; }
+  .ticket .btn { margin-top:16px; }
+  details { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 20px; margin-top:12px; }
+  summary { font-weight:800; color:var(--dark); cursor:pointer; }
+  details ul, details p { margin-top:10px; font-size:15px; } details ul { padding-left:20px; }
 </style>
 </head>
 <body>
@@ -73,15 +85,50 @@
     <p class="lead" style="margin-bottom:0">Online von überall und live in Frankfurt.</p>
   </div>
 
-  <section style="border-top:none; padding-top:0">
-    <h2>Online</h2>
+  <section id="online" style="border-top:none; padding-top:0">
+    <h2>Online, live mit mir</h2>
+    <p>Du machst von zu Hause mit, ich leite dich durch. Vorerfahrung brauchst du keine.</p>
+
+    <div class="course" id="release">
+      <img src="breathwork_photos/online_release.jpg" alt="Mike begleitet eine Teilnehmerin, die mit aufgestellten Beinen auf der Matte liegt">
+      <div class="in">
+        <h3>Release &amp; Let Go</h3>
+        <p class="when">Sonntag, 3. Januar · 11:00 bis 12:15 Uhr</p>
+        <p>Dein Kopf hat längst verstanden, dass du loslassen darfst. Dein Körper hält trotzdem fest.</p>
+        <p>Wir kommen erst über Bewegung und Atem an, und du entscheidest, was du aus dem alten Jahr nicht mitnehmen willst. Dann machen wir TRE. Das sind ein paar einfache Übungen, bis dein Körper von allein anfängt zu zittern. Beim ersten Mal ist das ungewohnt, und genau dabei darf die Spannung gehen.</p>
+        <p>Zum Schluss liegst du nur noch da, und ich führe dich mit Yoga Nidra in die Tiefenentspannung.</p>
+        <a class="storylink" href="https://www.instagram.com/reel/Df92oQqxN_X/" target="_blank" rel="noopener">Im Video erkläre ich dir TRE →</a>
+      </div>
+    </div>
+
+    <div class="course" id="breathwork">
+      <img src="breathwork_photos/online_breathwork.jpg" alt="Teilnehmende liegen bei einer Breathwork-Session auf ihren Matten">
+      <div class="in">
+        <h3>Energetic Breathwork Journey</h3>
+        <p class="when">Sonntag, 10. Januar · 11:00 bis 12:15 Uhr</p>
+        <p>Vielleicht kennst du die Atmung von Wim Hof. Das hier ist etwas ganz anderes.</p>
+        <p>Du liegst, atmest tief und durchgehend, dazu Musik und meine Stimme. Irgendwann redet der Kopf nicht mehr mit, und du bist im Körper und im Gefühl. Da darf kommen, was kommen will: Tränen, Lachen, Wut oder einfach Ruhe. Es ist noch nicht die tiefste Atemarbeit, die ich anbiete, aber es geht deutlich tiefer als jede Atemübung zum Runterkommen.</p>
+        <p>Erst lässt du los, dann ist Platz. Und dann schauen wir, was du 2027 in dein Leben einladen willst.</p>
+      </div>
+    </div>
+
+    <div class="ticket">
+      <b>Dein Ticket: 19 €</b>
+      <span>Gilt für einen der beiden Termine. Du suchst ihn dir aus.</span><br>
+      <a class="btn" href="ABLEFY_TICKET_LINK">Platz sichern</a>
+    </div>
+
+    <details><summary>Was du brauchst</summary>
+      <ul><li>Matte, Decke und bequeme Kleidung</li><li>Laptop oder Handy mit Zoom</li><li>Eine Kamera, die deine ganze Matte zeigt, damit ich dich sehen und begleiten kann</li><li>75 Minuten, in denen dich keiner stört</li></ul>
+    </details>
+    <details><summary>Für wen das nichts ist</summary>
+      <p>Atem- und Zitterarbeit wirkt stark auf Körper und Psyche. Nimm bitte nur nach Absprache mit deinem Arzt teil bei:</p>
+      <ul><li>Schwangerschaft</li><li>schweren Herz-Kreislauf-Erkrankungen, nach einem Herzinfarkt, unbehandeltem Bluthochdruck</li><li>Epilepsie oder früheren Schlaganfällen</li><li>Psychose, Schizophrenie oder bipolarer Störung</li><li>Glaukom oder Netzhautablösung</li><li>Aneurysma, auch in der Familie</li><li>Osteoporose, kürzlichen Operationen, schweren Knochen- oder Gelenkproblemen</li><li>Einnahme von Blutverdünnern</li><li>akuten Infektionen</li></ul>
+      <p>Sprich vorher kurz mit mir bei Depression, Angststörung, schwerem PTBS oder anderen psychischen Erkrankungen, nach einem Klinikaufenthalt wegen einer psychischen Krise in den letzten 10 Jahren, bei Asthma oder Diabetes.</p>
+    </details>
+    <p style="margin-top:18px">Du hast Fragen? Schreib mir einfach: <a href="mailto:mike@mikebuchberger.de" style="color:var(--teal);font-weight:700">mike@mikebuchberger.de</a> oder auf <a href="https://www.instagram.com/mikebuchberger" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700">Instagram</a>.</p>
+
     <div class="tiles">
-      <a class="tile" href="https://www.instagram.com/mikebuchberger" target="_blank" rel="noopener">
-        <span class="badge b-sky">Live per Zoom · 19 €</span>
-        <h3>Breathwork und Release &amp; Let Go</h3>
-        <p>Geführte Sessions von zu Hause. Die nächsten Termine kündige ich auf Instagram an. Schreib mir „ONLINE“, dann bekommst du den Link.</p>
-        <span class="arrow">→</span>
-      </a>
       <a class="tile dark" href="atemreise.html">
         <span class="badge b-teal">1:1 · online oder vor Ort</span>
         <h3>Transformative Atemreise</h3>
