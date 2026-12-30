@@ -75,6 +75,12 @@
   details { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 20px; margin-top:12px; }
   summary { font-weight:800; color:var(--dark); cursor:pointer; }
   details ul, details p { margin-top:10px; font-size:15px; } details ul { padding-left:20px; }
+  .res { margin-top:16px; text-align:left; }
+  .res label { display:block; font-weight:700; font-size:15px; color:#fff; margin:12px 0 6px; }
+  .res input:not([type=checkbox]):not([type=hidden]) { width:100%; font:inherit; font-size:16px; padding:13px 14px; border-radius:12px; border:1px solid #DEDBD2; background:#fff; color:#1C1C1A; }
+  .res .btn { display:block; width:100%; border:none; cursor:pointer; font-family:inherit; }
+  .res .chk { display:flex; gap:10px; align-items:flex-start; font-weight:400; font-size:14px; line-height:1.45; margin:16px 0; }
+  .res .chk input { margin-top:3px; width:18px; height:18px; flex:none; }
 </style>
 </head>
 <body>
@@ -103,10 +109,19 @@
 
     <div class="ticket">
       <b>Dein Ticket: 19 €</b>
-      <span>Release &amp; Let Go am Sonntag, 3. Januar, 11 Uhr</span><br>
+      <span>Release &amp; Let Go am Sonntag, 3.&nbsp;Januar, 11&nbsp;Uhr</span><br>
       <!-- Nach Ablefy-Freigabe ersetzen durch: https://myablefy.com/s/mikebuchberger/online-ticket-release-let-go-live-auf-zoom-56d084ac -->
-      <a class="btn" href="mailto:mike@mikebuchberger.de?subject=Platz%20Release%20%26%20Let%20Go%20am%203.%20Januar&amp;body=Hey%20Mike%2C%20ich%20bin%20am%203.%20Januar%20dabei.">Platz reservieren</a>
-      <span class="btn-note" style="color:#CFCDC4">Kurze Mail genügt, den Link zum Ticket schicke ich dir dann.<br>Du kannst doch nicht? Sag mir bis zum Tag vorher Bescheid, dann gilt dein Ticket für den nächsten Kurs.</span>
+      <form name="release-let-go-3-januar" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/danke-platz.html" class="res">
+        <input type="hidden" name="form-name" value="release-let-go-3-januar">
+        <p style="display:none"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
+        <label for="r-name">Vorname</label>
+        <input id="r-name" name="name" autocomplete="given-name" required>
+        <label for="r-email">E-Mail</label>
+        <input id="r-email" name="email" type="email" autocomplete="email" required>
+        <label class="chk"><input type="checkbox" name="post" value="ja"> Schick mir auch deine nächsten Termine und ab und zu Post per Mail. Abmelden geht mit einem Klick.</label>
+        <button class="btn" type="submit">Platz reservieren</button>
+      </form>
+      <span class="btn-note" style="color:#CFCDC4">Du zahlst jetzt noch nichts. Den Link zum Bezahlen und zu Zoom schicke ich dir per Mail. <a href="datenschutz.html" style="color:#CFCDC4">Datenschutz</a><br>Du kannst doch nicht? Sag mir bis zum Tag vorher Bescheid, dann gilt dein Ticket für den nächsten Kurs.</span>
     </div>
 
     <div class="course" id="breathwork">
