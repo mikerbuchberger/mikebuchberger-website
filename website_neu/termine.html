@@ -111,7 +111,7 @@
       <b>Dein Ticket: 19 €</b>
       <span>Release &amp; Let Go am Sonntag, 3.&nbsp;Januar, 11&nbsp;Uhr</span><br>
       <!-- Nach Ablefy-Freigabe ersetzen durch: https://myablefy.com/s/mikebuchberger/online-ticket-release-let-go-live-auf-zoom-56d084ac -->
-      <form name="release-let-go-3-januar" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/danke-platz.html" class="res">
+      <form name="release-let-go-3-januar" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/danke-platz" class="res" id="res-form">
         <input type="hidden" name="form-name" value="release-let-go-3-januar">
         <p style="display:none"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
         <label for="r-name">Vorname</label>
@@ -120,6 +120,7 @@
         <input id="r-email" name="email" type="email" autocomplete="email" required>
         <label class="chk"><input type="checkbox" name="post" value="ja"> Schick mir auch deine nächsten Termine und ab und zu Post per Mail. Abmelden geht mit einem Klick.</label>
         <button class="btn" type="submit">Platz reservieren</button>
+        <p id="res-err" role="alert" hidden style="margin-top:14px">Da hat gerade etwas gehakt. Bezahl deinen Platz einfach direkt hier: <a href="https://www.paypal.me/MikeBuchberger/19EUR" style="color:inherit;text-decoration:underline">19 € mit PayPal</a>. Schreib mir danach kurz an <a href="mailto:mike@mikebuchberger.de" style="color:inherit;text-decoration:underline">mike@mikebuchberger.de</a>, damit ich dir den Zoom-Link schicken kann.</p>
       </form>
       <span class="btn-note" style="color:#CFCDC4">Im nächsten Schritt kannst du direkt mit PayPal bezahlen. Den Zoom-Link schicke ich dir per Mail. <a href="datenschutz.html" style="color:#CFCDC4">Datenschutz</a><br>Du kannst doch nicht? Sag mir bis zum Tag vorher Bescheid, dann gilt dein Ticket für den nächsten Kurs.</span>
     </div>
@@ -166,5 +167,19 @@
   <span style="background:#1A7A5E;color:#fff;font-weight:800;font-size:15px;padding:9px 14px;border-radius:100px;white-space:nowrap;">37 € →</span>
 </a></div>
 <div class="wrap"><footer><a href="geschichte.html">Meine Geschichte</a> · <a href="termine.html">Termine</a> · <a href="https://www.instagram.com/mikebuchberger" target="_blank" rel="noopener">Instagram</a><br><br>© 2026 Mike Buchberger<br><br><a href="impressum.html" style="color:var(--gray);font-size:12px;">Impressum</a> · <a href="datenschutz.html" style="color:var(--gray);font-size:12px;">Datenschutz</a></footer></div>
+<script>
+(function(){
+  var f=document.getElementById('res-form');
+  if(!f||!window.fetch||!window.URLSearchParams||!window.FormData)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=f.querySelector('button'),err=document.getElementById('res-err');
+    b.disabled=true;b.textContent='Einen Moment …';err.hidden=true;
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+    .then(function(r){if(!r.ok)throw new Error(r.status);location.href='/danke-platz';})
+    .catch(function(){err.hidden=false;b.disabled=false;b.textContent='Platz reservieren';});
+  });
+})();
+</script>
 </body>
 </html>
